@@ -210,7 +210,7 @@ exponents 122–123 only; not measured.
 
 ### 4.3 Fused BF16 output
 
-*Status 2026-10-17: still not done in this repository. A different fusion (decode inside the matrix-vector product, no materialised output) exists in `idx8-kernels/cuda/README.md`; it does not merge sign and mantissa into a BF16 buffer.*
+*Status 2026-10-17: still not done in this repository. A different fusion (decode inside the matrix-vector product, no materialised output) exists in [idx8-kernels `cuda/RESULTS.md`](https://github.com/WeightLab/idx8-kernels/blob/main/cuda/RESULTS.md) (Results 7-12); it does not merge sign and mantissa into a BF16 buffer.*
 
 Today the kernel emits one exponent byte per weight and a separate pass is
 needed to merge sign+mantissa: 64 MB + 64 MB read and 128 MB written =

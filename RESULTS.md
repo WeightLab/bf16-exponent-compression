@@ -518,7 +518,7 @@ remaining headroom is structural.
 
 ## Pending
 
-- **Fused BF16 output** *(status 2026-10-17: still not done in this repository. A different fusion, decode inside the matrix-vector product with no materialised output, exists in `idx8-kernels/cuda/README.md`; it does not merge sign and mantissa into a BF16 buffer.)*: today the kernel emits one exponent byte per weight
+- **Fused BF16 output** *(status 2026-10-17: still not done in this repository. A different fusion, decode inside the matrix-vector product with no materialised output, exists in [idx8-kernels `cuda/RESULTS.md`](https://github.com/WeightLab/idx8-kernels/blob/main/cuda/RESULTS.md) (Results 7-12); it does not merge sign and mantissa into a BF16 buffer.)*: today the kernel emits one exponent byte per weight
   and a separate pass is needed to merge sign+mantissa (64 + 64 MB read, 128 MB
   written = 256 MB, almost 3x the kernel itself). Fusing it drops total
   pipeline traffic from ~345 MB to ~217 MB (-37%) and removes an entire launch.
